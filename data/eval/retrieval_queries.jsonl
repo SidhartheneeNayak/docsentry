@@ -1,0 +1,30 @@
+{"qid": "R01", "query": "Is treatment for a disease I already had before buying the policy covered?", "gold_phrases": ["expiry of 36 months of continuous coverage"]}
+{"qid": "R02", "query": "My father needs cataract surgery 6 months after we bought the policy. Will it be paid?", "gold_phrases": ["cataract, benign prostatic"]}
+{"qid": "R03", "query": "hernia operation waiting period", "gold_phrases": ["cataract, benign prostatic"]}
+{"qid": "R04", "query": "I got viral fever two weeks after the policy started; can I claim?", "gold_phrases": ["within 30 days from the first policy commencement"]}
+{"qid": "R05", "query": "Hospital admission only for tests and investigations, no treatment", "gold_phrases": ["primarily for diagnostics and evaluation"]}
+{"qid": "R06", "query": "Is bariatric surgery for weight loss covered?", "gold_phrases": ["obesity/ weight control"]}
+{"qid": "R07", "query": "treatment for injuries from paragliding or scuba diving", "gold_phrases": ["hazardous or adventure sports"]}
+{"qid": "R08", "query": "injury while committing a criminal act", "gold_phrases": ["breach of law"]}
+{"qid": "R09", "query": "rehab and detox for alcohol addiction", "gold_phrases": ["alcoholism, drug or substance"]}
+{"qid": "R10", "query": "LASIK to remove glasses / correct short-sightedness", "gold_phrases": ["refractive error: code"]}
+{"qid": "R11", "query": "IVF and infertility treatment cost", "gold_phrases": ["sterility and infertility: code"]}
+{"qid": "R12", "query": "Are new spectacles or hearing aids reimbursed?", "gold_phrases": ["cost of spectacles and contact lenses"]}
+{"qid": "R13", "query": "root canal at a dental clinic without admission", "gold_phrases": ["dental treatment or surgery of any kind unless"]}
+{"qid": "R14", "query": "What is the deadline to submit a reimbursement claim after discharge?", "gold_phrases": ["claim must be filed within 30 days"]}
+{"qid": "R15", "query": "How long is the free look period to return the policy?", "gold_phrases": ["shall be provided a free look period"]}
+{"qid": "R16", "query": "definition of PED", "gold_phrases": ["39. pre-existing disease"]}
+{"qid": "R17", "query": "What counts as a hospital under this policy?", "gold_phrases": ["hospital means any institution established for in-patient care"]}
+{"qid": "R18", "query": "I paid my renewal premium a few days late; do I lose continuity benefits?", "gold_phrases": ["grace period: \"grace period\" means"]}
+{"qid": "R19", "query": "After 5 years can the insurer still reject my claim for non-disclosure?", "gold_phrases": ["after completion of sixty continuous months"]}
+{"qid": "R20", "query": "How do I cancel the policy and get a refund?", "gold_phrases": ["may cancel the policy at any time during the term"]}
+{"qid": "R21", "query": "Does the policy pay for an ambulance to reach the hospital?", "gold_phrases": ["ambulance charges: ambulance charges would include"]}
+{"qid": "R22", "query": "fever came back three weeks after the last doctor visit - is that the same illness?", "gold_phrases": ["within 45 days from the date of last consultation"]}
+{"qid": "R23", "query": "what percentage of the claim do I have to pay myself (co-pay)?", "gold_phrases": ["co-payment means a cost sharing requirement"]}
+{"qid": "R24", "query": "multivitamin and tonic expenses after discharge", "gold_phrases": ["vitamins and tonics"]}
+{"qid": "R25", "query": "experimental stem cell therapy not yet proven", "gold_phrases": ["unproven treatments: code"]}
+{"qid": "R26", "query": "How fast is cashless pre-authorisation approved at a network hospital?", "gold_phrases": ["pre-authorization of cashless facility is within"]}
+{"qid": "R27", "query": "nose job / cosmetic surgery coverage", "gold_phrases": ["cosmetic or plastic surgery: code"]}
+{"qid": "R28", "query": "childbirth delivery expenses and C-section", "gold_phrases": ["maternity: code", "maternity expenses means", "2. maternity expenses: this add-on"]}
+{"qid": "R29", "query": "Am I covered if I'm treated in a hospital the insurer has blacklisted?", "gold_phrases": ["excluded providers: code"]}
+{"qid": "R30", "query": "abortion in the first trimester", "gold_phrases": ["voluntary medical termination of pregnancy during the first 12 weeks"]}

@@ -1,0 +1,22 @@
+# Used only by GitHub Codespaces / VS Code Dev Containers: your editor runs in `app`,
+# and a real Postgres + pgvector runs next to it in `db`. Nothing runs on your laptop.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:1-3.12-bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    depends_on: [db]
+
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docsentry
+      POSTGRES_PASSWORD: docsentry
+      POSTGRES_DB: docsentry
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

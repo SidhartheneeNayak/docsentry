@@ -1,0 +1,987 @@
+{
+ "kind": "e2e",
+ "config": {
+  "llm_provider": "fake",
+  "llm_model": "openai/gpt-oss-20b",
+  "vlm_model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "embeddings": "hashing:BAAI/bge-small-en-v1.5",
+  "chunking": "structure",
+  "top_k": 6,
+  "min_conf": 0.75,
+  "prompt_version": "2026-12-30.1"
+ },
+ "metrics": {
+  "n_claims": 40,
+  "decision_accuracy": 0.8,
+  "automation_rate": 0.625,
+  "automated_decision_precision": 1.0,
+  "unsafe_automations": 0,
+  "missed_automation": 0.242,
+  "review_recall": 1.0,
+  "citation_accuracy_on_rejects": 0.917,
+  "gold_clause_retrieved": 0.857,
+  "latency_ms": {
+   "mean": 53.92,
+   "p50": 19.6,
+   "p95": 168.33
+  },
+  "cost_usd_per_claim": {
+   "mean": 0.0,
+   "p50": 0.0,
+   "p95": 0.0
+  },
+  "tokens_per_claim": {
+   "mean": 1598.8,
+   "p50": 1543.5,
+   "p95": 2189.95
+  },
+  "wall_clock_s": 2.0
+ },
+ "confusion": {
+  "approve": {
+   "approve": 16,
+   "reject": 0,
+   "needs_review": 5,
+   "error": 0
+  },
+  "reject": {
+   "approve": 0,
+   "reject": 9,
+   "needs_review": 3,
+   "error": 0
+  },
+  "needs_review": {
+   "approve": 0,
+   "reject": 0,
+   "needs_review": 7,
+   "error": 0
+  }
+ },
+ "decision_accuracy_by_layout": {
+  "form_v1": 1.0,
+  "form_v2": 1.0,
+  "scanned": 0.2
+ },
+ "extraction": {
+  "pipeline": {
+   "overall": 0.883,
+   "by_field": {
+    "admission_date": 1.0,
+    "admission_purpose": 1.0,
+    "alcohol_or_substance_related": 0.75,
+    "bank_ifsc": 0.75,
+    "claim_submission_date": 0.75,
+    "diagnosis": 1.0,
+    "discharge_date": 1.0,
+    "first_diagnosis_date": 0.75,
+    "hospital_name": 1.0,
+    "hospital_pincode": 1.0,
+    "is_accident": 0.75,
+    "line_items": 1.0,
+    "patient_name": 1.0,
+    "policy_number": 0.75,
+    "pre_existing_condition": 0.75,
+    "procedure": 1.0,
+    "total_claimed_amount": 0.75
+   },
+   "by_layout": {
+    "form_v1": 1.0,
+    "form_v2": 1.0,
+    "scanned": 0.559
+   }
+  },
+  "regex_baseline": {
+   "overall": 0.508,
+   "by_field": {
+    "admission_date": 0.5,
+    "admission_purpose": 0.0,
+    "alcohol_or_substance_related": 0.5,
+    "bank_ifsc": 0.5,
+    "claim_submission_date": 0.5,
+    "diagnosis": 0.5,
+    "discharge_date": 0.5,
+    "first_diagnosis_date": 0.5,
+    "hospital_name": 0.5,
+    "hospital_pincode": 1.0,
+    "is_accident": 0.5,
+    "line_items": 0.65,
+    "patient_name": 0.5,
+    "policy_number": 0.5,
+    "pre_existing_condition": 0.5,
+    "procedure": 0.0,
+    "total_claimed_amount": 0.5
+   },
+   "by_layout": {
+    "form_v1": 0.968,
+    "form_v2": 0.106,
+    "scanned": 0.099
+   }
+  }
+ },
+ "rows": [
+  {
+   "claim_id": "C001",
+   "note": "plain covered illness",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 24.7,
+   "cost_usd": 0.0,
+   "tokens": 1196,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C002",
+   "note": "",
+   "layout": "form_v2",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 22.5,
+   "cost_usd": 0.0,
+   "tokens": 1430,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C003",
+   "note": "",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.9,
+   "cost_usd": 0.0,
+   "tokens": 1212,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C004",
+   "note": "",
+   "layout": "scanned",
+   "expected": "approve",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 185.5,
+   "cost_usd": 0.0,
+   "tokens": 1445,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C005",
+   "note": "",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 13.9,
+   "cost_usd": 0.0,
+   "tokens": 1301,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C006",
+   "note": "",
+   "layout": "form_v2",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 19.4,
+   "cost_usd": 0.0,
+   "tokens": 1707,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C007",
+   "note": "",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 11.0,
+   "cost_usd": 0.0,
+   "tokens": 1200,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C008",
+   "note": "",
+   "layout": "scanned",
+   "expected": "approve",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 161.9,
+   "cost_usd": 0.0,
+   "tokens": 1254,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C009",
+   "note": "",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.6,
+   "cost_usd": 0.0,
+   "tokens": 1706,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C010",
+   "note": "",
+   "layout": "form_v2",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 20.9,
+   "cost_usd": 0.0,
+   "tokens": 1586,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C011",
+   "note": "",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.0,
+   "cost_usd": 0.0,
+   "tokens": 1301,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C012",
+   "note": "",
+   "layout": "scanned",
+   "expected": "approve",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 164.2,
+   "cost_usd": 0.0,
+   "tokens": 1509,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C013",
+   "note": "illness within 30 days",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl03"
+   ],
+   "cited": [
+    "Excl03"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 14.7,
+   "cost_usd": 0.0,
+   "tokens": 1504,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C014",
+   "note": "illness within 30 days",
+   "layout": "form_v2",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl03"
+   ],
+   "cited": [
+    "Excl03"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 20.3,
+   "cost_usd": 0.0,
+   "tokens": 2172,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C015",
+   "note": "accident exception to 30-day wait",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.7,
+   "cost_usd": 0.0,
+   "tokens": 1708,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C016",
+   "note": "accident exception to 30-day wait",
+   "layout": "scanned",
+   "expected": "approve",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [],
+   "cited": [
+    "Excl03"
+   ],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 168.3,
+   "cost_usd": 0.0,
+   "tokens": 1691,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C017",
+   "note": "prior continuous cover > 12 months waives 30-day wait",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.4,
+   "cost_usd": 0.0,
+   "tokens": 1259,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C018",
+   "note": "cataract within 12 months",
+   "layout": "form_v2",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl02"
+   ],
+   "cited": [
+    "Excl02"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 21.9,
+   "cost_usd": 0.0,
+   "tokens": 1886,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C019",
+   "note": "hernia within 12 months",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl02"
+   ],
+   "cited": [
+    "Excl02"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 14.2,
+   "cost_usd": 0.0,
+   "tokens": 1779,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C020",
+   "note": "piles within 12 months",
+   "layout": "scanned",
+   "expected": "reject",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [
+    "Excl02"
+   ],
+   "cited": [
+    "Excl02"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 162.7,
+   "cost_usd": 0.0,
+   "tokens": 2167,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C021",
+   "note": "cataract after 12 months",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.2,
+   "cost_usd": 0.0,
+   "tokens": 1317,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C022",
+   "note": "hernia after 12 months",
+   "layout": "form_v2",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 20.1,
+   "cost_usd": 0.0,
+   "tokens": 1632,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C023",
+   "note": "PED within 36 months",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl01"
+   ],
+   "cited": [
+    "Excl01"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 13.6,
+   "cost_usd": 0.0,
+   "tokens": 2685,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C024",
+   "note": "PED within 36 months",
+   "layout": "scanned",
+   "expected": "reject",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [
+    "Excl01"
+   ],
+   "cited": [],
+   "gold_retrieved": false,
+   "citation_ok": false,
+   "latency_ms": 167.6,
+   "cost_usd": 0.0,
+   "tokens": 1245,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C025",
+   "note": "PED after 36 months",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.5,
+   "cost_usd": 0.0,
+   "tokens": 1993,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C026",
+   "note": "PED covered by add-on",
+   "layout": "form_v2",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 21.9,
+   "cost_usd": 0.0,
+   "tokens": 1442,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C027",
+   "note": "diagnostics-only admission",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl04"
+   ],
+   "cited": [
+    "Excl04"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 23.4,
+   "cost_usd": 0.0,
+   "tokens": 2001,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C028",
+   "note": "diagnostics-only admission",
+   "layout": "scanned",
+   "expected": "reject",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [
+    "Excl04"
+   ],
+   "cited": [
+    "Excl04"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 159.6,
+   "cost_usd": 0.0,
+   "tokens": 1765,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C029",
+   "note": "alcohol related",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl12"
+   ],
+   "cited": [
+    "Excl12"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 13.5,
+   "cost_usd": 0.0,
+   "tokens": 1583,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C030",
+   "note": "alcohol related",
+   "layout": "form_v2",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl12"
+   ],
+   "cited": [
+    "Excl12"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 23.2,
+   "cost_usd": 0.0,
+   "tokens": 1956,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C031",
+   "note": "refractive error",
+   "layout": "form_v1",
+   "expected": "reject",
+   "got": "reject",
+   "route": "auto_reject",
+   "correct": true,
+   "gold_clauses": [
+    "Excl15"
+   ],
+   "cited": [
+    "Excl15"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": true,
+   "latency_ms": 13.8,
+   "cost_usd": 0.0,
+   "tokens": 1578,
+   "route_reasons": [
+    "rules and model agree"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C032",
+   "note": "filed 46 days late",
+   "layout": "scanned",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [
+    "III) CLAIM ADMINISTRATION #4"
+   ],
+   "cited": [],
+   "gold_retrieved": false,
+   "citation_ok": null,
+   "latency_ms": 163.8,
+   "cost_usd": 0.0,
+   "tokens": 1288,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C033",
+   "note": "filed 60 days late",
+   "layout": "form_v1",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [
+    "III) CLAIM ADMINISTRATION #4"
+   ],
+   "cited": [
+    "III) CLAIM ADMINISTRATION #4"
+   ],
+   "gold_retrieved": true,
+   "citation_ok": null,
+   "latency_ms": 15.4,
+   "cost_usd": 0.0,
+   "tokens": 2531,
+   "route_reasons": [
+    "rule requires review: late_filing"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C034",
+   "note": "invalid hospital PIN code",
+   "layout": "form_v2",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 19.8,
+   "cost_usd": 0.0,
+   "tokens": 1583,
+   "route_reasons": [
+    "check failed: hospital_pincode ('060001' is not a valid Indian PIN format)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C035",
+   "note": "invalid IFSC",
+   "layout": "form_v1",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.0,
+   "cost_usd": 0.0,
+   "tokens": 1258,
+   "route_reasons": [
+    "check failed: bank_ifsc ('HDFC1000240' is not a valid IFSC format)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C036",
+   "note": "bill items do not add up",
+   "layout": "scanned",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 166.8,
+   "cost_usd": 0.0,
+   "tokens": 1234,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C037",
+   "note": "bill items do not add up",
+   "layout": "form_v1",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 12.3,
+   "cost_usd": 0.0,
+   "tokens": 1387,
+   "route_reasons": [
+    "check failed: bill_total_matches_items (items sum 30800.0 vs claimed 43300.0)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C038",
+   "note": "discharge date before admission",
+   "layout": "form_v2",
+   "expected": "needs_review",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 14.1,
+   "cost_usd": 0.0,
+   "tokens": 1453,
+   "route_reasons": [
+    "check failed: date_order (discharge before admission)"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C039",
+   "note": "illness in first 30 days, but prior continuous cover (18m) waives Excl03",
+   "layout": "form_v1",
+   "expected": "approve",
+   "got": "approve",
+   "route": "auto_approve",
+   "correct": true,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 13.6,
+   "cost_usd": 0.0,
+   "tokens": 1258,
+   "route_reasons": [
+    "no exclusion found by rules or model"
+   ],
+   "errors": []
+  },
+  {
+   "claim_id": "C040",
+   "note": "",
+   "layout": "scanned",
+   "expected": "approve",
+   "got": "needs_review",
+   "route": "human_review",
+   "correct": false,
+   "gold_clauses": [],
+   "cited": [],
+   "gold_retrieved": null,
+   "citation_ok": null,
+   "latency_ms": 168.9,
+   "cost_usd": 0.0,
+   "tokens": 1750,
+   "route_reasons": [
+    "check failed: required_fields (missing: ['total_claimed_amount'])",
+    "could not verify: bank_ifsc (IFSC missing from claim form)"
+   ],
+   "errors": []
+  }
+ ]
+}

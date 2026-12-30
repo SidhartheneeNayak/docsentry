@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: docsentry
+          POSTGRES_PASSWORD: docsentry
+          POSTGRES_DB: docsentry
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U docsentry" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://docsentry:docsentry@localhost:5432/docsentry
+      LLM_PROVIDER: fake
+      EMBEDDINGS_PROVIDER: hashing
+      VERIFY_EXTERNAL: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e '.[dev]'
+      - run: ruff check docsentry tests
+      - run: pytest -q
+      - name: Offline eval smoke (harness must run end to end)
+        run: |
+          docsentry eval retrieval --out eval/reports/ci
+          docsentry eval e2e --out eval/reports/ci
+      - name: Regression gate vs committed offline baseline
+        run: docsentry eval compare eval/baselines/offline_e2e.json eval/reports/ci/e2e_latest.json
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-reports, path: eval/reports/ci }
