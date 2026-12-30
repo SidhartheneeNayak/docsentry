@@ -83,6 +83,7 @@ docsentry eval e2e                # all 40 claims
 | Experiment | How |
 |---|---|
 | Chunking effect on final decisions | `CHUNKING_STRATEGY=naive docsentry eval e2e` vs default |
+| Dense vs hybrid search inside the pipeline | `RETRIEVAL_MODE=dense docsentry eval e2e` vs default (retrieval eval favoured dense) |
 | Bigger vs smaller model | `LLM_MODEL=openai/gpt-oss-120b docsentry eval e2e` |
 | Automation/safety trade-off | `AUTO_DECISION_MIN_CONFIDENCE=0.9 docsentry eval e2e` |
 | Regression gate | `docsentry eval compare eval/reports/e2e_<old>.json eval/reports/e2e_latest.json` |
@@ -125,7 +126,8 @@ the container's disk, which is fine for a demo. Production would use object stor
 
 | Symptom | Fix |
 |---|---|
-| `LLM HTTP 429` / slow runs | Free-tier rate limit. The client backs off and retries; use `--limit`, run later, or switch model. |
+| `LLM HTTP 429` / slow runs | Free-tier rate limit. The client now paces itself (`LLM_RPM`, `LLM_TPM`, `LLM_MAX_CONCURRENCY`). Set these to the numbers on your provider's Limits page. Lower `LLM_TPM` if 429s persist. `rate limiter: waiting` log lines are expected. |
+| Hit the *daily* token limit | Nothing to tune: wait for the reset, or point `LLM_MODEL` at another model (each model has its own quota). Cached calls are never re-sent. |
 | `LLM HTTP 404 model not found` / deprecation | Providers retire models. Check your provider's models page and set `LLM_MODEL` / `VLM_MODEL`. |
 | Scanned claims always go to review | `VLM_MODEL` unset or not vision-capable on your provider. That's the safe fallback working. |
 | `Could not load model BAAI/bge-small...` | Network hiccup on first download: rerun. Or `EMBEDDINGS_PROVIDER=hf` (uses `HF_TOKEN`). |

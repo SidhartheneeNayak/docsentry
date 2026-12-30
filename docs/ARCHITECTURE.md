@@ -66,7 +66,9 @@ embedder produced it, so switching models never mixes vector spaces.
 
 | Failure | Behaviour |
 |---|---|
-| LLM 429/5xx | exponential backoff honouring `retry-after`, then error → claim goes to human review |
+| Free-tier rate limits | client-side sliding-window limiter per model (requests/min + tokens/min, estimate corrected by reported usage) and a concurrency cap, so requests wait *before* hitting the limit |
+| LLM 429/5xx anyway | exponential backoff honouring `retry-after`, then error → claim goes to human review |
+| Model retired by provider (404) | explicit error naming the model to change → claim goes to human review |
 | Model returns invalid JSON | one repair round-trip with the parser error, then Pydantic validation; bad fields are dropped individually |
 | Model cites a clause it wasn't shown | one self-correction loop; if still invalid → human review |
 | Provider doesn't support JSON mode | automatically retried without `response_format` |

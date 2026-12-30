@@ -35,7 +35,8 @@ def _config(settings: Settings) -> dict:
 
     return {"llm_provider": settings.llm_provider, "llm_model": settings.llm_model, "vlm_model": settings.vlm_model,
             "embeddings": f"{settings.embeddings_provider}:{settings.embeddings_model}",
-            "chunking": settings.chunking_strategy, "top_k": settings.retrieval_top_k,
+            "chunking": settings.chunking_strategy, "retrieval_mode": settings.retrieval_mode,
+            "top_k": settings.retrieval_top_k,
             "min_conf": settings.auto_decision_min_confidence, "prompt_version": PROMPT_VERSION}
 
 
@@ -194,17 +195,22 @@ def run_e2e(settings: Settings, out_dir: str, limit: int | None = None, ids: lis
     rejects = [x for x in rows if x["expected"] == "reject"]
     gold_ret = [x for x in rows if x["gold_retrieved"] is not None]
     exp_auto = [x for x in rows if x["expected"] != "needs_review"]
+    def ratio(num: float, den: int) -> float | None:
+        """None (shown as n/a) when there is nothing to measure, so an empty category never reads as 0%."""
+        return round(num / den, 3) if den else None
+
+    needs_review = [x for x in rows if x["expected"] == "needs_review"]
     metrics = {
         "n_claims": n,
-        "decision_accuracy": round(sum(x["correct"] for x in rows) / max(1, n), 3),
-        "automation_rate": round(len(auto) / max(1, n), 3),
-        "automated_decision_precision": round(sum(x["correct"] for x in auto) / max(1, len(auto)), 3),
+        "decision_accuracy": ratio(sum(x["correct"] for x in rows), n),
+        "automation_rate": ratio(len(auto), n),
+        "automated_decision_precision": ratio(sum(x["correct"] for x in auto), len(auto)),
         "unsafe_automations": sum(1 for x in auto if not x["correct"]),
-        "missed_automation": round(sum(1 for x in exp_auto if x["route"] == "human_review") / max(1, len(exp_auto)), 3),
-        "review_recall": round(sum(1 for x in rows if x["expected"] == "needs_review" and x["got"] == "needs_review")
-                               / max(1, sum(1 for x in rows if x["expected"] == "needs_review")), 3),
-        "citation_accuracy_on_rejects": round(sum(bool(x["citation_ok"]) for x in rejects) / max(1, len(rejects)), 3),
-        "gold_clause_retrieved": round(sum(bool(x["gold_retrieved"]) for x in gold_ret) / max(1, len(gold_ret)), 3),
+        "missed_automation": ratio(sum(1 for x in exp_auto if x["route"] == "human_review"), len(exp_auto)),
+        "review_recall": ratio(sum(1 for x in needs_review if x["got"] == "needs_review"), len(needs_review)),
+        "citation_accuracy_on_rejects": ratio(sum(bool(x["citation_ok"]) for x in rejects), len(rejects)),
+        "gold_clause_retrieved": ratio(sum(bool(x["gold_retrieved"]) for x in gold_ret), len(gold_ret)),
+        "failed_by_rate_limit_or_api": sum(1 for x in rows if any("LLM" in e for e in x["errors"])),
         "latency_ms": summary_stats([x["latency_ms"] for x in rows if x["latency_ms"]]),
         "cost_usd_per_claim": summary_stats([x["cost_usd"] for x in rows if x["cost_usd"] is not None]),
         "tokens_per_claim": summary_stats([x["tokens"] for x in rows]),
@@ -224,6 +230,10 @@ def run_e2e(settings: Settings, out_dir: str, limit: int | None = None, ids: lis
         warn = ("> **Offline smoke run (`LLM_PROVIDER=fake`).** The fake model is a label parser + rule mirror "
                 "and cannot read scanned pages. These numbers test the plumbing; they are not model results.\n\n")
     m = metrics
+
+    def pct(v):
+        return "n/a" if v is None else f"{v:.1%}"
+
     fields = sorted(set(llm_extraction["by_field"]) | set(regex_extraction["by_field"]))
     field_rows = "\n".join(f"| {f} | {regex_extraction['by_field'].get(f, 0):.2f} | {llm_extraction['by_field'].get(f, 0):.2f} |"
                            for f in fields)
@@ -241,13 +251,14 @@ def run_e2e(settings: Settings, out_dir: str, limit: int | None = None, ids: lis
 | metric | value |
 |---|---|
 | claims | {m['n_claims']} |
-| decision accuracy | {m['decision_accuracy']:.1%} |
-| automation rate (no human needed) | {m['automation_rate']:.1%} |
-| precision of automated decisions | {m['automated_decision_precision']:.1%} |
+| decision accuracy | {pct(m['decision_accuracy'])} |
+| automation rate (no human needed) | {pct(m['automation_rate'])} |
+| precision of automated decisions | {pct(m['automated_decision_precision'])} |
 | unsafe automations (auto-decided wrongly) | {m['unsafe_automations']} |
-| claims that needed review and got it | {m['review_recall']:.1%} |
-| correct clause cited on rejects | {m['citation_accuracy_on_rejects']:.1%} |
-| gold clause present in retrieved context | {m['gold_clause_retrieved']:.1%} |
+| claims hit by LLM/API errors (rate limits, retired models) | {m['failed_by_rate_limit_or_api']} |
+| claims that needed review and got it | {pct(m['review_recall'])} |
+| correct clause cited on rejects | {pct(m['citation_accuracy_on_rejects'])} |
+| gold clause present in retrieved context | {pct(m['gold_clause_retrieved'])} |
 | latency per claim p50 / p95 | {m['latency_ms']['p50']/1000:.1f}s / {m['latency_ms']['p95']/1000:.1f}s |
 | cost per claim (mean) | ${m['cost_usd_per_claim']['mean']:.5f} |
 | tokens per claim (mean) | {m['tokens_per_claim']['mean']:.0f} |
@@ -291,6 +302,9 @@ def compare(baseline_path: str, candidate_path: str, tolerance: float = 0.02) ->
     c = json.loads(Path(candidate_path).read_text())["metrics"]
     lines, ok = ["| metric | baseline | candidate | delta |", "|---|---|---|---|"], True
     for k in HIGHER_IS_BETTER:
+        if b.get(k) is None or c.get(k) is None:
+            lines.append(f"| {k} | {b.get(k)} | {c.get(k)} | n/a |")
+            continue
         d = c[k] - b[k]
         flag = " ❌" if d < -tolerance else ""
         ok &= d >= -tolerance

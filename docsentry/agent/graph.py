@@ -138,7 +138,8 @@ def build_graph(deps: Deps):
             seen: dict[str, dict] = {}
             per_query = max(3, s.retrieval_top_k // 2)
             for q in queries:
-                for r in deps.store.search(state["policy_slug"], q, k=per_query, strategy=s.chunking_strategy):
+                for r in deps.store.search(state["policy_slug"], q, k=per_query, mode=s.retrieval_mode,
+                                           strategy=s.chunking_strategy):
                     if r.chunk_id not in seen or r.score > seen[r.chunk_id]["score"]:
                         seen[r.chunk_id] = {"chunk_id": r.chunk_id, "citation_id": r.citation_id,
                                             "content": r.content, "pages": f"{r.page_start}-{r.page_end}",

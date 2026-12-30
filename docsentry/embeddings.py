@@ -60,6 +60,13 @@ class HashingEmbedder:
 class FastEmbedEmbedder:
     def __init__(self, model: str, dim: int):
         try:
+            import onnxruntime as ort
+
+            # 3 = errors only. Hides the harmless "GetPciBusId" GPU-probe warning on GPU-less VMs.
+            ort.set_default_logger_severity(3)
+        except Exception:  # noqa: BLE001 - cosmetic only
+            pass
+        try:
             from fastembed import TextEmbedding
         except ImportError as exc:  # pragma: no cover
             raise RuntimeError("pip install 'docsentry[local-embeddings]' (fastembed) first") from exc

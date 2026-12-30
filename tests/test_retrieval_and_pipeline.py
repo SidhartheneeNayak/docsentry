@@ -87,3 +87,12 @@ def test_scanned_document_without_vision_goes_to_human(settings):
     r = ClaimPipeline(deps).run(files, "icici-ghf", gt["policy_context"])
     assert r["route"] == "human_review"
     assert any(d.get("scanned") for d in r["documents"])
+
+
+def test_eval_reports_na_for_empty_categories(settings, tmp_path):
+    from docsentry.evaluation.runners import run_e2e
+
+    path = run_e2e(settings, str(tmp_path), ids=["C001", "C002"])
+    report = json.loads((tmp_path / "e2e_latest.json").read_text())
+    assert report["metrics"]["citation_accuracy_on_rejects"] is None   # no expected rejects in this subset
+    assert "n/a" in path.read_text()

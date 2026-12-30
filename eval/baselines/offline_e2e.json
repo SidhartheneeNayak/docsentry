@@ -3,9 +3,10 @@
  "config": {
   "llm_provider": "fake",
   "llm_model": "openai/gpt-oss-20b",
-  "vlm_model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "vlm_model": "qwen/qwen3.8-27b",
   "embeddings": "hashing:BAAI/bge-small-en-v1.5",
   "chunking": "structure",
+  "retrieval_mode": "hybrid",
   "top_k": 6,
   "min_conf": 0.75,
   "prompt_version": "2026-12-30.1"
@@ -20,10 +21,11 @@
   "review_recall": 1.0,
   "citation_accuracy_on_rejects": 0.917,
   "gold_clause_retrieved": 0.857,
+  "failed_by_rate_limit_or_api": 0,
   "latency_ms": {
-   "mean": 53.92,
-   "p50": 19.6,
-   "p95": 168.33
+   "mean": 20.7325,
+   "p50": 19.8,
+   "p95": 32.78
   },
   "cost_usd_per_claim": {
    "mean": 0.0,
@@ -35,7 +37,7 @@
    "p50": 1543.5,
    "p95": 2189.95
   },
-  "wall_clock_s": 2.0
+  "wall_clock_s": 0.7
  },
  "confusion": {
   "approve": {
@@ -131,7 +133,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 24.7,
+   "latency_ms": 22.2,
    "cost_usd": 0.0,
    "tokens": 1196,
    "route_reasons": [
@@ -151,7 +153,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 22.5,
+   "latency_ms": 17.9,
    "cost_usd": 0.0,
    "tokens": 1430,
    "route_reasons": [
@@ -171,7 +173,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.9,
+   "latency_ms": 13.6,
    "cost_usd": 0.0,
    "tokens": 1212,
    "route_reasons": [
@@ -191,7 +193,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 185.5,
+   "latency_ms": 47.6,
    "cost_usd": 0.0,
    "tokens": 1445,
    "route_reasons": [
@@ -212,7 +214,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 13.9,
+   "latency_ms": 13.5,
    "cost_usd": 0.0,
    "tokens": 1301,
    "route_reasons": [
@@ -232,7 +234,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 19.4,
+   "latency_ms": 21.8,
    "cost_usd": 0.0,
    "tokens": 1707,
    "route_reasons": [
@@ -252,7 +254,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 11.0,
+   "latency_ms": 12.4,
    "cost_usd": 0.0,
    "tokens": 1200,
    "route_reasons": [
@@ -272,7 +274,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 161.9,
+   "latency_ms": 32.5,
    "cost_usd": 0.0,
    "tokens": 1254,
    "route_reasons": [
@@ -293,7 +295,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.6,
+   "latency_ms": 13.6,
    "cost_usd": 0.0,
    "tokens": 1706,
    "route_reasons": [
@@ -313,7 +315,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 20.9,
+   "latency_ms": 22.6,
    "cost_usd": 0.0,
    "tokens": 1586,
    "route_reasons": [
@@ -333,7 +335,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.0,
+   "latency_ms": 11.9,
    "cost_usd": 0.0,
    "tokens": 1301,
    "route_reasons": [
@@ -353,7 +355,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 164.2,
+   "latency_ms": 31.1,
    "cost_usd": 0.0,
    "tokens": 1509,
    "route_reasons": [
@@ -378,7 +380,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 14.7,
+   "latency_ms": 15.0,
    "cost_usd": 0.0,
    "tokens": 1504,
    "route_reasons": [
@@ -402,7 +404,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 20.3,
+   "latency_ms": 21.8,
    "cost_usd": 0.0,
    "tokens": 2172,
    "route_reasons": [
@@ -444,7 +446,7 @@
    ],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 168.3,
+   "latency_ms": 34.3,
    "cost_usd": 0.0,
    "tokens": 1691,
    "route_reasons": [
@@ -465,7 +467,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.4,
+   "latency_ms": 11.9,
    "cost_usd": 0.0,
    "tokens": 1259,
    "route_reasons": [
@@ -537,7 +539,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 162.7,
+   "latency_ms": 30.6,
    "cost_usd": 0.0,
    "tokens": 2167,
    "route_reasons": [
@@ -558,7 +560,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.2,
+   "latency_ms": 13.1,
    "cost_usd": 0.0,
    "tokens": 1317,
    "route_reasons": [
@@ -578,7 +580,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 20.1,
+   "latency_ms": 22.6,
    "cost_usd": 0.0,
    "tokens": 1632,
    "route_reasons": [
@@ -602,7 +604,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 13.6,
+   "latency_ms": 14.4,
    "cost_usd": 0.0,
    "tokens": 2685,
    "route_reasons": [
@@ -624,7 +626,7 @@
    "cited": [],
    "gold_retrieved": false,
    "citation_ok": false,
-   "latency_ms": 167.6,
+   "latency_ms": 32.3,
    "cost_usd": 0.0,
    "tokens": 1245,
    "route_reasons": [
@@ -645,7 +647,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.5,
+   "latency_ms": 13.5,
    "cost_usd": 0.0,
    "tokens": 1993,
    "route_reasons": [
@@ -665,7 +667,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 21.9,
+   "latency_ms": 22.2,
    "cost_usd": 0.0,
    "tokens": 1442,
    "route_reasons": [
@@ -689,7 +691,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 23.4,
+   "latency_ms": 22.1,
    "cost_usd": 0.0,
    "tokens": 2001,
    "route_reasons": [
@@ -713,7 +715,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 159.6,
+   "latency_ms": 30.7,
    "cost_usd": 0.0,
    "tokens": 1765,
    "route_reasons": [
@@ -762,7 +764,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 23.2,
+   "latency_ms": 16.9,
    "cost_usd": 0.0,
    "tokens": 1956,
    "route_reasons": [
@@ -786,7 +788,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": true,
-   "latency_ms": 13.8,
+   "latency_ms": 10.1,
    "cost_usd": 0.0,
    "tokens": 1578,
    "route_reasons": [
@@ -808,7 +810,7 @@
    "cited": [],
    "gold_retrieved": false,
    "citation_ok": null,
-   "latency_ms": 163.8,
+   "latency_ms": 30.5,
    "cost_usd": 0.0,
    "tokens": 1288,
    "route_reasons": [
@@ -833,7 +835,7 @@
    ],
    "gold_retrieved": true,
    "citation_ok": null,
-   "latency_ms": 15.4,
+   "latency_ms": 13.8,
    "cost_usd": 0.0,
    "tokens": 2531,
    "route_reasons": [
@@ -853,7 +855,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 19.8,
+   "latency_ms": 21.7,
    "cost_usd": 0.0,
    "tokens": 1583,
    "route_reasons": [
@@ -873,7 +875,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.0,
+   "latency_ms": 12.5,
    "cost_usd": 0.0,
    "tokens": 1258,
    "route_reasons": [
@@ -893,7 +895,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 166.8,
+   "latency_ms": 32.7,
    "cost_usd": 0.0,
    "tokens": 1234,
    "route_reasons": [
@@ -914,7 +916,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 12.3,
+   "latency_ms": 17.3,
    "cost_usd": 0.0,
    "tokens": 1387,
    "route_reasons": [
@@ -934,7 +936,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 14.1,
+   "latency_ms": 22.3,
    "cost_usd": 0.0,
    "tokens": 1453,
    "route_reasons": [
@@ -954,7 +956,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 13.6,
+   "latency_ms": 12.4,
    "cost_usd": 0.0,
    "tokens": 1258,
    "route_reasons": [
@@ -974,7 +976,7 @@
    "cited": [],
    "gold_retrieved": null,
    "citation_ok": null,
-   "latency_ms": 168.9,
+   "latency_ms": 31.6,
    "cost_usd": 0.0,
    "tokens": 1750,
    "route_reasons": [

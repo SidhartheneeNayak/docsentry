@@ -108,3 +108,51 @@ def test_cache_avoids_second_call(settings, tmp_path):
 def test_http_error_raises(settings, tmp_path):
     with pytest.raises(LLMError):
         llm(settings, lambda r: httpx.Response(401, text="bad key"), tmp_path, llm_cache=False).complete_json("s", "u")
+
+
+# ---------------------------------------------------------------- rate limiting
+def test_rate_limiter_waits_for_token_budget():
+    from docsentry.llm import RateLimiter
+
+    now = [0.0]
+    slept = []
+
+    def sleep(s):
+        slept.append(s)
+        now[0] += s
+
+    rl = RateLimiter(rpm=100, tpm=1000, clock=lambda: now[0], sleep=sleep)
+    rl.acquire(600)
+    rl.acquire(300)
+    assert slept == []          # 900 <= 1000: no wait
+    rl.acquire(300)             # would be 1200 -> must wait for the first call to age out
+    assert slept and now[0] >= 60
+
+
+def test_rate_limiter_settles_to_actual_usage():
+    from docsentry.llm import RateLimiter
+
+    rl = RateLimiter(rpm=100, tpm=1000, clock=lambda: 0.0, sleep=lambda s: (_ for _ in ()).throw(AssertionError))
+    ev = rl.acquire(900)
+    rl.settle(ev, 100)          # the estimate was pessimistic; real usage frees budget
+    rl.acquire(800)             # fits now, no sleep
+
+
+def test_rate_limiter_rpm():
+    from docsentry.llm import RateLimiter
+
+    now = [0.0]
+    rl = RateLimiter(rpm=2, tpm=0, clock=lambda: now[0], sleep=lambda s: now.__setitem__(0, now[0] + s))
+    rl.acquire(1)
+    rl.acquire(1)
+    rl.acquire(1)
+    assert now[0] >= 60
+
+
+def test_think_blocks_are_ignored():
+    assert _extract_json('<think>maybe {"a": 0}?</think>\n{"a": 1}') == {"a": 1}
+
+
+def test_404_explains_retired_model(settings, tmp_path):
+    with pytest.raises(LLMError, match="retired"):
+        llm(settings, lambda r: httpx.Response(404, text="model not found"), tmp_path, llm_cache=False).complete_json("s", "u")
