@@ -1,0 +1,45 @@
+# Full stack locally: Postgres+pgvector, API, and two workers sharing one upload volume.
+#   docker compose up --build
+#   docker compose exec api docsentry ingest-policy data/policies/icici_group_health_floater.pdf --slug icici-ghf
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docsentry
+      POSTGRES_PASSWORD: docsentry
+      POSTGRES_DB: docsentry
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docsentry"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://docsentry:docsentry@db:5432/docsentry
+      UPLOAD_DIR: /app/storage/uploads
+    volumes: [uploads:/app/storage, models:/app/.cache]
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+
+  worker:
+    build: .
+    command: ["docsentry", "worker"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://docsentry:docsentry@db:5432/docsentry
+    volumes: [uploads:/app/storage, models:/app/.cache]
+    depends_on: { db: { condition: service_healthy } }
+    deploy: { replicas: 2 }
+
+volumes:
+  pgdata:
+  uploads:
+  models:
