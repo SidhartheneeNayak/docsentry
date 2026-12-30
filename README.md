@@ -56,6 +56,7 @@ flowchart LR
 | Verify | Code computes all dates/amounts and flags which clause *should* apply; India Post PIN + RBI IFSC lookups | `verify/` |
 | Retrieve | Multi-query **hybrid search** (pgvector cosine + Postgres full-text, fused with RRF), plus fetching rule-flagged clauses by id | `store/vectorstore.py` |
 | Reason | LLM adjudicates with citations; invalid citations trigger a self-correction loop | `agent/graph.py` |
+| Model routing | Each step can use its own model (extraction, adjudication, vision); per-model rate limiter keeps free-tier quotas | `config.py`, `llm.py` |
 | Route | **Agreement gate:** auto-decide only when code and model agree on the outcome *and* the clause; everything else goes to a human | `agent/graph.py::decide_route` |
 | Serve | FastAPI, Postgres job queue, horizontally scalable workers, review UI with audit trail | `api/`, `worker.py`, `store/queue.py` |
 | Observe | Per-node spans with latency, tokens and cost on every claim; optional Langfuse export | `tracing.py` |
@@ -83,21 +84,34 @@ Evaluation set: **40 labelled claims** (two claim-form layouts, two bill layouts
 10 scanned forms) covering every rule: 30-day/12-month/36-month waiting periods and their exceptions, permanent
 exclusions, late filing, invalid PIN/IFSC, bill mismatches. Plus **30 policy questions** for retrieval.
 
-> Results with a real model go here after `make eval-retrieval` and `make eval-e2e`
-> (reports land in `eval/reports/*_latest.md`). Fill this table from your own runs only.
+### Retrieval: chunking × search mode (`make eval-retrieval`, bge-small-en-v1.5, k=5)
 
-| | value |
+| chunking | keyword | dense | hybrid (RRF) |
+|---|---|---|---|
+| naive (1000-char windows) | 0.73 / 0.53 | 0.73 / 0.46 | 0.80 / 0.59 |
+| naive, letterhead stripped | 0.67 / 0.46 | 0.70 / 0.42 | 0.77 / 0.53 |
+| **clause-aware** | 0.77 / 0.62 | **0.97 / 0.80** | 0.90 / 0.74 |
+
+*Cells are recall@5 / MRR.*
+
+- Clause-aware chunking lifts recall@5 from **0.80 to 0.97** and MRR from **0.59 to 0.80**, measured against the
+  usual tutorial setup (fixed windows + hybrid).
+- Hybrid search *underperformed* dense search on clause-aware chunks. Short definition chunks win keyword matches and
+  RRF pulls them above the right clause. That's why the pipeline exposes `RETRIEVAL_MODE` and evaluates both end to end.
+- Stripping the repeated letterhead alone didn't help. The gain comes from splitting at clause boundaries.
+
+### End to end (`make eval-e2e`)
+
+In progress on Groq's free tier, which caps each model at 100 requests per day. Steps are routed to separate models
+(`LLM_EXTRACT_MODEL`, `LLM_REASON_MODEL`, `VLM_MODEL`) to fit the quota. Reports land in `eval/reports/e2e_latest.md`.
+
+| metric | value |
 |---|---|
-| Retrieval recall@5: naive chunks → clause-aware chunks (hybrid, bge-small) | _ → _ |
-| Field extraction: regex baseline → LLM/VLM pipeline | _ → _ |
-| Decision accuracy (40 claims) | _ |
-| Automation rate · precision of automated decisions | _ · _ |
-| Unsafe automations | _ |
-| Cost / latency per claim (p50) | _ / _ |
-
-Offline plumbing check (`LLM_PROVIDER=fake`, hashing embeddings, runs in CI): the harness runs end to end, 0 unsafe
-automations, and scanned documents correctly fall back to human review when no vision model is available. Those
-numbers test the wiring, not a model, and are not reported as results.
+| Decision accuracy (40 claims) | _pending_ |
+| Automation rate · precision of automated decisions | _pending_ |
+| Unsafe automations | _pending_ |
+| Field extraction: regex baseline → LLM/VLM pipeline | _pending_ |
+| Cost / latency per claim (p50) | _pending_ |
 
 ## Quick start
 
@@ -142,5 +156,5 @@ tests/           unit + Postgres integration tests
 
 ## Data and licensing
 
-The policy PDF is ICICI Lombard's publicly published product wording, included for research and education only. All
+Code: MIT (see LICENSE). The policy PDF is ICICI Lombard's publicly published product wording, included for research and education only. All
 people, hospitals and policy numbers in `data/eval` are fictional. The PIN codes are real city head-office codes.

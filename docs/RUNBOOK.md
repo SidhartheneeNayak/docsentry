@@ -85,6 +85,7 @@ docsentry eval e2e                # all 40 claims
 | Chunking effect on final decisions | `CHUNKING_STRATEGY=naive docsentry eval e2e` vs default |
 | Dense vs hybrid search inside the pipeline | `RETRIEVAL_MODE=dense docsentry eval e2e` vs default (retrieval eval favoured dense) |
 | Bigger vs smaller model | `LLM_MODEL=openai/gpt-oss-120b docsentry eval e2e` |
+| Model per step | `LLM_EXTRACT_MODEL=openai/gpt-oss-120b LLM_REASON_MODEL=openai/gpt-oss-20b docsentry eval e2e` |
 | Automation/safety trade-off | `AUTO_DECISION_MIN_CONFIDENCE=0.9 docsentry eval e2e` |
 | Regression gate | `docsentry eval compare eval/reports/e2e_<old>.json eval/reports/e2e_latest.json` |
 

@@ -33,7 +33,9 @@ def _load_jsonl(path: str | Path) -> list[dict]:
 def _config(settings: Settings) -> dict:
     from docsentry.agent.prompts import PROMPT_VERSION
 
-    return {"llm_provider": settings.llm_provider, "llm_model": settings.llm_model, "vlm_model": settings.vlm_model,
+    return {"llm_provider": settings.llm_provider, "llm_model": settings.llm_model,
+            "extract_model": settings.model_for("extract"), "reason_model": settings.model_for("reason"),
+            "vlm_model": settings.vlm_model,
             "embeddings": f"{settings.embeddings_provider}:{settings.embeddings_model}",
             "chunking": settings.chunking_strategy, "retrieval_mode": settings.retrieval_mode,
             "top_k": settings.retrieval_top_k,

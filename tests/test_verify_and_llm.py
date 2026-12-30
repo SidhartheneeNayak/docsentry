@@ -156,3 +156,19 @@ def test_think_blocks_are_ignored():
 def test_404_explains_retired_model(settings, tmp_path):
     with pytest.raises(LLMError, match="retired"):
         llm(settings, lambda r: httpx.Response(404, text="model not found"), tmp_path, llm_cache=False).complete_json("s", "u")
+
+
+def test_each_step_goes_to_its_model(settings, tmp_path):
+    seen = []
+
+    def handler(req):
+        seen.append(json.loads(req.content)["model"])
+        return ok('{"x": 1}')
+
+    c = llm(settings, handler, tmp_path, llm_cache=False, llm_model="base", llm_extract_model="big",
+            llm_reason_model="small", vlm_model="eyes")
+    c.complete_json("s", "u", task="extract")
+    c.complete_json("s", "u", task="reason")
+    c.complete_json("s", "u", task="classify")
+    c.complete_json("s", "u", images=[b"\xff"], task="extract_image")
+    assert seen == ["big", "small", "base", "eyes"]

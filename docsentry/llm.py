@@ -146,7 +146,7 @@ class OpenAICompatibleLLM:
     def complete_json(
         self, system: str, user: str, *, images: list[bytes] | None = None, task: str = "generic"
     ) -> dict[str, Any]:
-        model = self.s.vlm_model if images else self.s.llm_model
+        model = self.s.model_for(task, has_images=bool(images))
         if not model:
             raise LLMError("Image input requires VLM_MODEL to be set.")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": self._user_content(user, images)}]

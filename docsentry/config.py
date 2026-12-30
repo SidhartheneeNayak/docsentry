@@ -52,14 +52,18 @@ class Settings:
     llm_base_url: str = "https://api.groq.com/openai/v1"
     llm_api_key: str | None = None
     llm_model: str = "openai/gpt-oss-20b"
+    # Optional per-step models (default: llm_model). Each model has its own quota on most providers,
+    # and extraction vs. adjudication have different quality/cost needs.
+    llm_extract_model: str | None = None
+    llm_reason_model: str | None = None
     # Vision model for scanned/photographed documents (image inputs).
     vlm_model: str | None = "qwen/qwen3.8-27b"
     llm_timeout_s: float = 90.0
     llm_max_retries: int = 6
     # Client-side rate limiting (per model). Set to your provider's limits; 0 disables.
     # Free tiers are small, so staying under the limit beats hammering it and retrying on 429.
-    llm_rpm: int = 25
-    llm_tpm: int = 6000
+    llm_rpm: int = 9
+    llm_tpm: int = 7500
     llm_max_concurrency: int = 1
     # USD per 1M tokens, used only for cost reporting in traces.
     llm_price_in_per_m: float = 0.0
@@ -97,6 +101,16 @@ class Settings:
     cache_dir: Path = field(default_factory=lambda: Path(".cache"))
     llm_cache: bool = True
 
+    def model_for(self, task: str, has_images: bool = False) -> str | None:
+        """Route each pipeline step to its model: scans -> VLM, extraction / reasoning -> their own, else default."""
+        if has_images:
+            return self.vlm_model
+        if task.startswith("extract"):
+            return self.llm_extract_model or self.llm_model
+        if task == "reason":
+            return self.llm_reason_model or self.llm_model
+        return self.llm_model
+
     @classmethod
     def from_env(cls) -> Settings:
         return cls(
@@ -105,11 +119,13 @@ class Settings:
             llm_base_url=_env("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
             llm_api_key=_env("LLM_API_KEY"),
             llm_model=_env("LLM_MODEL", "openai/gpt-oss-20b"),
+            llm_extract_model=_env("LLM_EXTRACT_MODEL"),
+            llm_reason_model=_env("LLM_REASON_MODEL"),
             vlm_model=_env("VLM_MODEL", "qwen/qwen3.8-27b"),
             llm_timeout_s=_env_float("LLM_TIMEOUT_S", 90.0),
             llm_max_retries=_env_int("LLM_MAX_RETRIES", 6),
-            llm_rpm=_env_int("LLM_RPM", 25),
-            llm_tpm=_env_int("LLM_TPM", 6000),
+            llm_rpm=_env_int("LLM_RPM", 9),
+            llm_tpm=_env_int("LLM_TPM", 7500),
             llm_max_concurrency=_env_int("LLM_MAX_CONCURRENCY", 1),
             llm_price_in_per_m=_env_float("LLM_PRICE_IN_PER_M", 0.0),
             llm_price_out_per_m=_env_float("LLM_PRICE_OUT_PER_M", 0.0),
